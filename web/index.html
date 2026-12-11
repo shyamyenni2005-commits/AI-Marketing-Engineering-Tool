@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Marketing Engineering Tool — Autonomous Dashboard</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-logo">AM</div>
+      <div>
+        <h1>AI Marketing Engineering Tool</h1>
+        <p class="subtitle">Local Ollama + DuckDB + Pillow + Edge-TTS + FFmpeg</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span id="ollamaBadge" class="pill pill-neutral">Ollama: connecting...</span>
+      <span id="roleBadge" class="pill pill-user">Role: Standard User</span>
+      <a href="#aiAgentsSection" class="btn btn-primary btn-sm" style="text-decoration:none;">🤖 AI Agents</a>
+      <button id="settingsBtn" class="btn btn-secondary">⚙ Settings</button>
+      <button id="adminAuthBtn" class="btn btn-secondary">Admin Login</button>
+    </div>
+  </header>
+
+  <nav class="subnav" aria-label="Section Menu">
+    <a href="#aiAgentsSection" class="nav-chip nav-chip-highlight">🤖 AI Agents (All Roles)</a>
+    <a href="#overviewSection" class="nav-chip">Overview</a>
+    <a href="#staticAdsSection" class="nav-chip">Static Ads</a>
+    <a href="#ugcSection" class="nav-chip">UGC Video</a>
+    <a href="#intentSection" class="nav-chip">Intent Audit</a>
+    <a href="#swipeSection" class="nav-chip">Swipe Vault</a>
+    <a href="#ltvSection" class="nav-chip">LTV &amp; ROAS</a>
+    <a href="#metaSection" class="nav-chip">Meta Deploy</a>
+    <a href="#adminHelpSection" class="nav-chip">? Help Studio</a>
+    <a href="#llmUsageSection" class="nav-chip">LLM Usage</a>
+    <a href="#reelsSection" class="nav-chip">🎬 Reels Maker</a>
+  </nav>
+
+  <main class="container">
+    <!-- Section 1: Overview -->
+    <section id="overviewSection" class="card" data-section="overview">
+      <div class="section-header">
+        <div>
+          <h2>1. Dashboard Overview &amp; System Status</h2>
+          <p class="section-desc">Live warehouse counts and active provider status across all modules.</p>
+        </div>
+        <button class="help-btn" data-help-section="overview" title="Section Help (?)">?</button>
+      </div>
+      <div id="kpiGrid" class="kpi-grid"></div>
+    </section>
+
+    <!-- Section 2: Static Direct-Response Ads -->
+    <section id="staticAdsSection" class="card" data-section="static_ads">
+      <div class="section-header">
+        <div>
+          <h2>2. Static Direct-Response Ads Generator</h2>
+          <p class="section-desc">Scrapes brand colors &amp; Reddit pain points, scores 5 Ogilvy angles, and renders 1080x1080 banners.</p>
+        </div>
+        <button class="help-btn" data-help-section="static_ads" title="Section Help (?)">?</button>
+      </div>
+      <form id="staticAdsForm" class="form-row">
+        <input id="staticUrlInput" type="text" value="https://cursor.com" required placeholder="https://yourproduct.com or domain.com" />
+        <label class="checkbox-label"><input id="staticNoImages" type="checkbox" /> Copy only (--no-images)</label>
+        <button type="submit" class="btn btn-primary">Generate 5 Static Ads</button>
+      </form>
+      <div id="staticAdsStatus" class="status-msg"></div>
+      <div id="staticCreativesGrid" class="cards-grid"></div>
+    </section>
+
+    <!-- Section 3: UGC Avatar Video Studio -->
+    <section id="ugcSection" class="card" data-section="ugc_video">
+      <div class="section-header">
+        <div>
+          <h2>3. UGC Avatar Video Studio (9:16)</h2>
+          <p class="section-desc">Writes 30s creator script, strips stage cues, synthesizes Edge-TTS audio, and renders 1080x1920 MP4.</p>
+        </div>
+        <button class="help-btn" data-help-section="ugc_video" title="Section Help (?)">?</button>
+      </div>
+      <form id="ugcForm" class="form-stack">
+        <div class="form-row">
+          <input id="ugcUrlInput" type="text" value="https://cursor.com" placeholder="Optional URL (e.g. https://cursor.com or domain.com)" />
+          <input id="ugcHeadlineInput" type="text" value="" placeholder="Optional headline (auto-generated if blank)" />
+          <select id="ugcVideoTypeSelect">
+            <option value="auto">Video Type: Auto-Match from Prompt</option>
+            <option value="product_demo">Product Demo / Explainer</option>
+            <option value="testimonial">Creator Testimonial</option>
+            <option value="founder_story">Founder Story</option>
+            <option value="before_after">Before vs After</option>
+            <option value="flash_offer">Flash Offer / Promo</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <select id="ugcVoiceSelect"></select>
+          <select id="ugcExistingAudioSelect">
+            <option value="auto">Audio: Auto-Generate Suitable Voice</option>
+          </select>
+          <select id="ugcBgmSelect">
+            <option value="auto">Music: Auto-Match Mood</option>
+            <option value="upbeat_lofi">Upbeat Lo-Fi Beat</option>
+            <option value="tech_pulse">Tech Pulse Synth</option>
+            <option value="warm_pad">Warm Ambient Pad</option>
+            <option value="none">Voice Only (No BGM)</option>
+          </select>
+          <button type="submit" class="btn btn-primary">🎬 Generate Good UGC Video</button>
+        </div>
+        <textarea id="ugcCustomScript" rows="2" placeholder="Ask for ANY video type or topic (e.g. 'Create a calm founder story about our AI tool' or 'Energetic flash offer promo') — or paste your own script."></textarea>
+      </form>
+      <div id="ugcStatus" class="status-msg"></div>
+      <div id="ugcCreativesList" class="cards-grid"></div>
+    </section>
+
+    <!-- Section 4: Search Intent Audit -->
+    <section id="intentSection" class="card" data-section="intent_audit">
+      <div class="section-header">
+        <div>
+          <h2>4. Google Ads Pre-Spend Search Intent Audit</h2>
+          <p class="section-desc">Prunes low-intent informational keywords before spending budget.</p>
+        </div>
+        <button class="help-btn" data-help-section="intent_audit" title="Section Help (?)">?</button>
+      </div>
+      <form id="intentForm" class="form-stack">
+        <div class="form-row">
+          <input id="intentUrlInput" type="text" value="https://cursor.com" required />
+          <button type="submit" class="btn btn-primary">Run Intent Audit</button>
+        </div>
+        <textarea id="intentTermsInput" rows="3" placeholder="One keyword per line">cursor ai pricing
+how to code python
+best ai code editor</textarea>
+      </form>
+      <div id="intentStatus" class="status-msg"></div>
+      <div id="intentResultsWrap"></div>
+    </section>
+
+    <!-- Section 5: Swipe Vault & Copy Frameworks -->
+    <section id="swipeSection" class="card" data-section="swipe_vault">
+      <div class="section-header">
+        <div>
+          <h2>5. Swipe Vault &amp; Direct-Response Frameworks</h2>
+          <p class="section-desc">Proven ad hooks stored in DuckDB plus Ogilvy/Schwartz copy formulas.</p>
+        </div>
+        <button class="help-btn" data-help-section="swipe_vault" title="Section Help (?)">?</button>
+      </div>
+      <div id="frameworksRow" class="frameworks-row"></div>
+      <div class="form-row">
+        <input id="swipeSearchInput" type="text" value="SaaS" placeholder="Search keyword or niche..." />
+        <button id="swipeSearchBtn" type="button" class="btn btn-secondary">Search Swipes</button>
+        <button id="swipeShowAllBtn" type="button" class="btn btn-ghost">Show All</button>
+      </div>
+      <div id="swipesTableWrap" class="table-wrap"></div>
+      <details class="add-swipe-box">
+        <summary>+ Add Winning Swipe Hook to Vault</summary>
+        <form id="addSwipeForm" class="form-grid">
+          <input id="swBrand" type="text" value="Linear" placeholder="Brand" required />
+          <input id="swNiche" type="text" value="Developer Tools" placeholder="Niche" required />
+          <input id="swHook" type="text" value="Built for teams that ship daily." placeholder="Hook" required />
+          <input id="swCopy" type="text" value="Streamline issues, cycles, and roadmaps with zero bloat." placeholder="Full Copy" required />
+          <button type="submit" class="btn btn-primary">Save Swipe</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Section 6: Closed-Loop LTV & ROAS Report -->
+    <section id="ltvSection" class="card" data-section="ltv_report">
+      <div class="section-header">
+        <div>
+          <h2>6. Closed-Loop LTV &amp; ROAS Analytics</h2>
+          <p class="section-desc">Joins creatives, deployments, and performance metrics in DuckDB.</p>
+        </div>
+        <button class="help-btn" data-help-section="ltv_report" title="Section Help (?)">?</button>
+      </div>
+      <div id="ltvTableWrap" class="table-wrap"></div>
+    </section>
+
+    <!-- Section 7: Meta Write-Only Deploy & Ad Library -->
+    <section id="metaSection" class="card" data-section="meta_deploy">
+      <div class="section-header">
+        <div>
+          <h2>7. Meta Write-Only Deploy &amp; Ad Library Benchmarks</h2>
+          <p class="section-desc">Creates PAUSED campaigns safely (or simulates offline when no Meta token is configured).</p>
+        </div>
+        <button class="help-btn" data-help-section="meta_deploy" title="Section Help (?)">?</button>
+      </div>
+      <form id="metaDeployForm" class="form-row">
+        <select id="deployCreativeSelect"></select>
+        <input id="deployCampaignInput" type="text" value="Cursor_Static_Test_PAUSED" required placeholder="Campaign Name" />
+        <button type="submit" class="btn btn-primary">Deploy PAUSED Campaign</button>
+      </form>
+      <div id="deployStatus" class="status-msg"></div>
+      <div class="split-grid">
+        <div>
+          <h3>Recent Deployments</h3>
+          <div id="deploymentsTableWrap" class="table-wrap"></div>
+        </div>
+        <div>
+          <h3>Meta Ad Library Benchmarks</h3>
+          <div class="form-row">
+            <input id="adLibBrandInput" type="text" value="Cursor" />
+            <button id="adLibFetchBtn" type="button" class="btn btn-secondary">Fetch Ads</button>
+          </div>
+          <div id="adLibraryWrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Admin Help Manager -->
+    <section id="adminHelpSection" class="card" data-section="admin_help">
+      <div class="section-header">
+        <div>
+          <h2>8. Admin Help Manager (? Content Studio)</h2>
+          <p class="section-desc">View all section help texts stored in DuckDB; Admin can add, edit, or delete custom ? entries.</p>
+        </div>
+        <button class="help-btn" data-help-section="admin_help" title="Section Help (?)">?</button>
+      </div>
+      <div id="adminGateNotice" class="notice-banner">
+        Viewing in read-only mode. Log in as <strong>Admin</strong> (default passcode in <code>.env.example</code>: <code>admin123</code>) to add or edit <code>?</code> help text.
+      </div>
+      <form id="adminAddHelpForm" class="form-row hidden">
+        <select id="adminSectionSelect"></select>
+        <input id="adminHelpTextInput" type="text" placeholder="Enter new help tip to append to this section's ? popover..." required />
+        <button type="submit" class="btn btn-primary">+ Add Help Text</button>
+      </form>
+      <div id="adminHelpListWrap" class="table-wrap"></div>
+    </section>
+
+    <!-- Section 9: LLM Usage History & Token Usage -->
+    <section id="llmUsageSection" class="card" data-section="llm_usage">
+      <div class="section-header">
+        <div>
+          <h2>9. LLM Usage History &amp; Token Telemetry</h2>
+          <p class="section-desc">Tracks every Ollama prompt/completion token count, task purpose, model, latency, and status.</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="refreshUsageBtn" type="button" class="btn btn-secondary btn-sm">Refresh</button>
+          <button class="help-btn" data-help-section="llm_usage" title="Section Help (?)">?</button>
+        </div>
+      </div>
+      <div id="llmUsageKpis" class="kpi-grid" style="margin-bottom: 14px;"></div>
+      <div class="split-grid">
+        <div>
+          <h3>Token Usage by Task &amp; Model</h3>
+          <div id="llmTaskTableWrap" class="table-wrap"></div>
+        </div>
+        <div>
+          <h3>Recent LLM Call History</h3>
+          <div id="llmLogsTableWrap" class="table-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 10: AI Agents Automation Hub -->
+    <section id="aiAgentsSection" class="card" data-section="ai_agents">
+      <div class="section-header">
+        <div>
+          <h2>10. 🤖 AI Agents Automation Hub (Roles &amp; Automatable Tasks)</h2>
+          <p class="section-desc">8 specialized LLM-powered agents automating every section of the app with full DuckDB &amp; token logging.</p>
+        </div>
+        <button class="help-btn" data-help-section="ai_agents" title="Section Help (?)">?</button>
+      </div>
+      <div class="form-row">
+        <input id="agentUrlInput" type="text" value="https://cursor.com" placeholder="Target brand URL or domain" />
+        <input id="agentGoalInput" type="text" value="" placeholder="Optional custom goal / niche / section key / keywords" />
+        <button id="runAgentSuiteBtn" type="button" class="btn btn-primary">▶ Run Safe Autonomous Suite (4 Agents)</button>
+      </div>
+      <div id="agentStatusMsg" class="status-msg"></div>
+      <div id="agentOutputBox" class="notice-banner hidden"></div>
+      <div id="agentsCatalogGrid" class="cards-grid" style="margin-bottom: 18px;"></div>
+      <h3>Recent AI Agent Execution History</h3>
+      <div id="agentRunsTableWrap" class="table-wrap"></div>
+    </section>
+
+    <!-- Section 11: Reels & Short Video Maker (Images + Sound) -->
+    <section id="reelsSection" class="card" data-section="reels_maker">
+      <div class="section-header">
+        <div>
+          <h2>11. 🎬 Reels &amp; Short Video Maker (Images + Background Sound)</h2>
+          <p class="section-desc">Create animated 9:16 Reels or 1:1 short videos from existing/uploaded images with built-in music or voiceovers.</p>
+        </div>
+        <button class="help-btn" data-help-section="reels_maker" title="Section Help (?)">?</button>
+      </div>
+      <form id="reelsForm" class="form-stack">
+        <div class="form-row">
+          <input id="reelTitleInput" type="text" value="Ship Code 5x Faster" placeholder="Optional headline banner on slide 1" />
+          <select id="reelSoundSelect"></select>
+          <select id="reelAspectSelect">
+            <option value="9:16">9:16 Reels / TikTok (720x1280)</option>
+            <option value="1:1">1:1 Square Feed (720x720)</option>
+          </select>
+          <input id="reelSecInput" type="number" step="0.5" min="1" max="10" value="2.5" style="max-width:110px;" title="Seconds per image" />
+        </div>
+        <div class="form-row">
+          <label class="muted">Upload extra image: <input id="reelUploadImg" type="file" accept="image/*" style="min-width:180px;" /></label>
+          <label class="muted">Upload custom sound (.mp3/.wav): <input id="reelUploadAudio" type="file" accept="audio/*" style="min-width:180px;" /></label>
+          <button type="submit" class="btn btn-primary">🎬 Create Reel Video</button>
+        </div>
+        <div>
+          <div class="muted" style="margin-bottom:6px;">Select Images for Slideshow (top 3 pre-checked):</div>
+          <div id="reelImagesPicker" class="frameworks-row"></div>
+        </div>
+      </form>
+      <div id="reelStatusMsg" class="status-msg"></div>
+      <div id="reelVideosGrid" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>⚙ Application Settings &amp; Telemetry</h3>
+        <button id="closeSettingsModal" class="btn btn-ghost">✕</button>
+      </div>
+      <a href="#llmUsageSection" id="openLlmUsageLink" class="settings-link-card">
+        <div>
+          <strong>📊 LLM Usage History &amp; Token Usage</strong>
+          <div class="muted">Inspect prompt/completion tokens, task breakdown, models, and latency per workflow</div>
+        </div>
+        <span>View →</span>
+      </a>
+      <div id="settingsKvGrid" class="kv-grid"></div>
+    </div>
+  </div>
+
+  <!-- ? Help Popover Modal -->
+  <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="helpModalTitle">Section Help</h3>
+        <button id="closeHelpModal" class="btn btn-ghost">✕</button>
+      </div>
+      <div id="helpModalItems" class="help-items-list"></div>
+      <div id="helpModalAdminBox" class="modal-admin-box">
+        <div id="helpModalLockedPrompt" class="muted">
+          Want to add more help text to this <strong>?</strong>?
+          <button id="openLoginFromHelp" type="button" class="btn btn-secondary btn-sm">Admin Login</button>
+        </div>
+        <form id="modalAddHelpForm" class="form-stack hidden">
+          <label for="modalHelpInput"><strong>Admin: Add more help text to this ?</strong></label>
+          <textarea id="modalHelpInput" rows="2" placeholder="Add guidance, SOP notes, or examples..." required></textarea>
+          <button type="submit" class="btn btn-primary">Save Help Text to DuckDB</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Passcode Login Modal -->
+  <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-sm">
+      <div class="modal-head">
+        <h3>Admin Role Login</h3>
+        <button id="closeLoginModal" class="btn btn-ghost">✕</button>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <p class="muted">Enter Admin passcode to unlock adding/editing <strong>?</strong> help text across all sections.</p>
+        <input id="loginPasscodeInput" type="password" value="admin123" placeholder="Admin passcode" required />
+        <div id="loginError" class="error-text"></div>
+        <button type="submit" class="btn btn-primary">Unlock Admin Mode</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

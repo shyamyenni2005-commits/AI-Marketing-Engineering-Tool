@@ -1,0 +1,48 @@
+# Python bytecode and cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Environment variables & secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# DuckDB database files and locks
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+data/*.duckdb
+data/*.wal
+
+# Generated creative media & runtime outputs
+output/
+!output/.gitkeep
+
+# Logs & temp files
+*.log
+logs/
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE & Editor configs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
